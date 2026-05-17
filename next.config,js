@@ -1,0 +1,22 @@
+# Update next.config.js
+Set-Content -Path "next.config.js" -Value @"
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: '**',
+      },
+    ],
+  },
+  experimental: {
+    optimizeCss: true,
+  },
+  turbopack: {
+    root: '.',
+  },
+}
+
+module.exports = nextConfig
+"@
